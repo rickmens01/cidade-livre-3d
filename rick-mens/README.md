@@ -1,0 +1,1 @@
+Versao independente de teste do jogo Rick Mens.
