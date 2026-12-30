@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <title>RICK MENS | Teste de direção</title>
+  <style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #101722; touch-action: none; user-select: none; -webkit-user-select: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hud { position: fixed; inset: 0; color: #f3f8ff; font: 700 12px/1.2 system-ui, sans-serif; pointer-events: none; padding: max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+header strong { font-size: 15px; letter-spacing:.12em; text-shadow:0 2px 8px #000; }
+header small { display:block; color:#bed0d9; font-size:9px; letter-spacing:.1em; margin-top:4px; }
+.tools { display:flex; gap:6px; }
+button, input { pointer-events:auto; touch-action:none; }
+button { border:1px solid #ffffff38; border-radius:12px; color:#fff; background:#101c2bd9; font:inherit; padding:12px; cursor:pointer; box-shadow:0 4px 14px #0004; }
+button:active, button.active { background:#4b8b80; }
+.speed, .sensitivity { position:absolute; right:max(14px,env(safe-area-inset-right)); background:#101c2bd9; border:1px solid #ffffff29; border-radius:14px; padding:10px 14px; box-shadow:0 4px 14px #0003; }
+.speed { top:64px; text-align:right; } .speed b { display:block; font-size:32px; font-variant-numeric:tabular-nums; } .speed span { font-size:9px; color:#b6c8d2; }
+.sensitivity { top:153px; width:165px; font-size:9px; letter-spacing:.08em; } .sensitivity output { float:right; color:#81edd3; } .sensitivity input { width:100%; margin:10px 0 0; accent-color:#70dfc2; touch-action:none; }
+.bottom { position:absolute; left:max(18px,env(safe-area-inset-left)); right:max(18px,env(safe-area-inset-right)); bottom:max(18px,env(safe-area-inset-bottom)); display:flex; align-items:end; justify-content:space-between; gap:12px; }
+.joystick { pointer-events:auto; touch-action:none; position:relative; width:124px; height:124px; border-radius:50%; background:#101c2b99; border:1px solid #ffffff55; box-shadow:0 5px 16px #0004; }
+.knob { position:absolute; width:48px; height:48px; left:38px; top:38px; border-radius:50%; background:#87ecd2; border:2px solid #eafff7; box-shadow:0 3px 10px #0008; }
+.actions { display:grid; gap:8px; justify-items:end; } .pedals { display:flex; gap:8px; } .actions button { min-width:98px; height:55px; } .actions .turbo { height:42px; color:#ffe095; } .actions .accelerate { background:#b66d2d; }
+@media(max-width:600px) { header strong { font-size:12px; } .tools button { font-size:9px; padding:9px; } .joystick { width:106px; height:106px; } .knob { width:42px; height:42px; left:32px; top:32px; } .actions button { min-width:82px; height:50px; font-size:10px; } .speed { top:54px; } .sensitivity { top:135px; } }
+@media(max-height:450px) { .speed { top:48px; padding:5px 10px; } .speed b { font-size:22px; } .sensitivity { top:105px; padding:7px; } .joystick { width:96px; height:96px; } .knob { width:40px; height:40px; left:28px; top:28px; } .actions button { height:43px; } .actions .turbo { height:34px; } }
+
+</style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="game" aria-label="Pista de teste em 3D"></canvas>
+  <div class="hud">
+    <header><strong>RICK MENS <small>TESTE DE DIREÇÃO</small></strong>
+      <div class="tools"><button id="fullscreen">TELA CHEIA</button><button id="camera">CÂMERA: PERTO</button></div>
+    </header>
+    <div class="speed"><span>VELOCIDADE</span><b id="speed">0</b><span>KM/H</span></div>
+    <label class="sensitivity">SENSIBILIDADE <output id="sensitivityValue">1.0×</output><input id="sensitivity" type="range" min="0.5" max="1.8" step="0.1" value="1" aria-label="Sensibilidade da direção"></label>
+    <div class="bottom">
+      <div id="joystick" class="joystick" aria-label="Joystick de direção"><div id="knob" class="knob"></div></div>
+      <div class="actions"><button data-key="turbo" class="turbo">TURBO</button><div class="pedals"><button data-key="brake">FREIO / RÉ</button><button data-key="throttle" class="accelerate">ACELERAR</button></div></div>
+    </div>
+  </div>
+  <script>window.__gameParts=[];</script>
+<script src="p0.js"></script>
+<script src="p1.js"></script>
+<script src="p2.js"></script>
+<script src="p3.js"></script>
+<script src="p4.js"></script>
+<script src="p5.js"></script>
+<script src="p6.js"></script>
+<script src="p7.js"></script>
+<script src="p8.js"></script>
+<script type="module">const src=window.__gameParts.join(""); const u=URL.createObjectURL(new Blob([src],{type:"text/javascript"})); import(u).then(()=>URL.revokeObjectURL(u)).catch(e=>{console.error(e);alert("Não foi possível carregar o jogo. Confira sua internet e tente novamente.");});</script>
+</body>
+</html>
